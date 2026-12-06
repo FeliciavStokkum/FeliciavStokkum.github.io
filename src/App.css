@@ -1,0 +1,954 @@
+html {
+  scroll-behavior: smooth;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+img,
+svg {
+  max-width: 100%;
+  height: auto;
+}
+
+/* --- Kleurvariabelen: Light Mode (Beige / Zand / Lichtbruin) --- */
+.pagina_wrapper {
+  --bg-gradient: radial-gradient(circle at top left, #f3ece2 0%, #e7dccd 55%, #dcccb8 100%);
+  --nav-bg: rgba(219, 203, 185, 0.88);
+  --nav-border: rgba(122, 92, 68, 0.2);
+  --tekst-hoofd: #332318;
+  --tekst-secundair: #4a382b;
+  --tekst-zacht: #5c4738;
+  --accent: #7c5438;
+  --accent-hover: #634129;
+  --accent-tekst: #fdf9f4;
+
+  --kaart-0: #f3eadc;
+  --kaart-1: #faf6f0;
+  --kaart-2: #f4ece0;
+  --kaart-3: #f7f1e7;
+  --kaart-4: #efe4d4;
+  --kaart-5: #f1e6d6;
+  --kaart-border: rgba(140, 106, 78, 0.2);
+  --kaart-schaduw: rgba(74, 53, 37, 0.12);
+  --kaart-schaduw-hover: rgba(74, 53, 37, 0.2);
+
+  --inner-surface: rgba(255, 252, 247, 0.8);
+  --inner-surface-hover: #fffdfb;
+  --tag-bg: #e8d8c5;
+  --tag-tekst: #5c3e28;
+  --bolletje-gevuld: #9c7557;
+  --bolletje-rand: #6e4b32;
+  --bg-img-opacity: 0.88;
+
+  --woord-1: #8c6546;
+  --woord-2: #5a3e28;
+  --woord-3: #9e6b48;
+  --woord-4: #705038;
+  --woord-5: #473020;
+  --woord-schaduw: rgba(255, 255, 255, 0.6);
+
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-gradient);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  color: var(--tekst-hoofd);
+  transition: background 0.4s ease, color 0.35s ease;
+}
+
+/* --- Kleurvariabelen: Dark Mode (Warm Espresso / Mokka / Karamel) --- */
+.pagina_wrapper.dark {
+  --bg-gradient: radial-gradient(circle at top left, #241b16 0%, #1b1410 55%, #140f0c 100%);
+  --nav-bg: rgba(42, 32, 26, 0.88);
+  --nav-border: rgba(214, 184, 152, 0.16);
+  --tekst-hoofd: #f3e9dd;
+  --tekst-secundair: #d8c8b6;
+  --tekst-zacht: #b5a18c;
+  --accent: #c8966b;
+  --accent-hover: #d8a87e;
+  --accent-tekst: #1e1510;
+
+  --kaart-0: #2a201a;
+  --kaart-1: #2f241d;
+  --kaart-2: #2b211b;
+  --kaart-3: #30251e;
+  --kaart-4: #271e18;
+  --kaart-5: #281f19;
+  --kaart-border: rgba(214, 184, 152, 0.15);
+  --kaart-schaduw: rgba(0, 0, 0, 0.42);
+  --kaart-schaduw-hover: rgba(0, 0, 0, 0.58);
+
+  --inner-surface: rgba(24, 18, 14, 0.62);
+  --inner-surface-hover: rgba(24, 18, 14, 0.88);
+  --tag-bg: #3d2e24;
+  --tag-tekst: #e5cfb8;
+  --bolletje-gevuld: #c8966b;
+  --bolletje-rand: #c8966b;
+  --bg-img-opacity: 0.14;
+  /* Dempt lichte achtergrondplaatjes zodat tekst goed leesbaar blijft */
+
+  --woord-1: #d9b08c;
+  --woord-2: #e8cbb0;
+  --woord-3: #c88d5d;
+  --woord-4: #cfa582;
+  --woord-5: #f2dec8;
+  --woord-schaduw: rgba(0, 0, 0, 0.5);
+}
+
+/* --- Header & Navigatie --- */
+.top_page {
+  position: relative;
+  width: 100%;
+  max-width: 1360px;
+  margin: 0 auto;
+  display: flex;
+  align-items: flex-start;
+  padding: 20px 32px;
+  z-index: 30;
+}
+
+.polaroid_link {
+  position: relative;
+  z-index: 35;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.polaroid {
+  width: 230px;
+  filter: drop-shadow(0 12px 22px var(--kaart-schaduw));
+  transform: rotate(-2deg);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
+}
+
+.polaroid:hover {
+  transform: scale(1.06) rotate(0deg);
+  filter: drop-shadow(0 18px 30px var(--kaart-schaduw-hover));
+  cursor: pointer;
+}
+
+.balk {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100px;
+  background-color: var(--nav-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--nav-border);
+  box-shadow: 0 4px 20px var(--kaart-schaduw);
+  z-index: 25;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  padding: 0 48px 0 280px;
+  transition: background-color 0.35s ease, border-color 0.35s ease, padding 0.3s ease;
+}
+
+.balk.balk_zonder_polaroid {
+  padding-left: 48px;
+}
+
+.text_balk {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.text_balk a {
+  position: relative;
+  color: var(--tekst-hoofd);
+  text-decoration: none;
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  padding: 6px 0;
+  transition: color 0.25s ease;
+}
+
+.text_balk a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0%;
+  height: 2.5px;
+  background-color: var(--accent);
+  border-radius: 2px;
+  transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.text_balk a:hover::after,
+.text_balk a.actief::after {
+  width: 100%;
+}
+
+.text_balk a:hover {
+  color: var(--accent);
+}
+
+/* --- Thema Schakelknop --- */
+.thema_knop {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--kaart-border);
+  background-color: var(--inner-surface);
+  color: var(--tekst-hoofd);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 2px 8px var(--kaart-schaduw);
+  transition: transform 0.2s ease, background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.thema_knop:hover {
+  transform: translateY(-2px);
+  background-color: var(--inner-surface-hover);
+  border-color: var(--accent);
+}
+
+.thema_icoon {
+  font-size: 16px;
+  line-height: 1;
+}
+
+/* --- Responsieve Grid Lay-out --- */
+.blokken_pagina {
+  width: 100%;
+  max-width: 1280px;
+  margin: -40px auto 80px;
+  padding: 0 32px;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 40px 32px;
+  align-items: start;
+}
+
+/* Algemene kaart-styling */
+.kaart {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--kaart-border);
+  box-shadow: 0 14px 32px var(--kaart-schaduw);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease,
+    background-color 0.35s ease, border-color 0.35s ease;
+}
+
+.kaart:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 22px 42px var(--kaart-schaduw-hover);
+}
+
+/* Scroll-animatie states */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s ease-out, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s ease, background-color 0.35s ease;
+}
+
+.reveal.zichtbaar {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal.zichtbaar:hover {
+  transform: translateY(-6px);
+}
+
+.blok_bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 1;
+  pointer-events: none;
+  opacity: var(--bg-img-opacity);
+  transition: opacity 0.35s ease;
+}
+
+.blok_inhoud {
+  position: relative;
+  z-index: 2;
+  padding: 36px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  text-align: left;
+  color: var(--tekst-hoofd);
+}
+
+.subtitel {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  background: var(--inner-surface);
+  border: 1px solid var(--kaart-border);
+  padding: 5px 12px;
+  border-radius: 20px;
+}
+
+.blok_inhoud h2 {
+  margin: 0;
+  color: var(--tekst-hoofd);
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.blok_inhoud p {
+  margin: 0;
+  color: var(--tekst-secundair);
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+/* --- Posities van de blokken op Desktop --- */
+.tekst_blok_0 {
+  grid-column: 2 / 6;
+  min-height: 270px;
+  margin-top: 70px;
+  background-color: var(--kaart-0);
+}
+
+.tekst_blok_1 {
+  grid-column: 7 / 13;
+  min-height: 440px;
+  background-color: var(--kaart-1);
+}
+
+.tekst_blok_2 {
+  grid-column: 1 / 7;
+  min-height: 460px;
+  margin-top: 100px;
+  background-color: var(--kaart-2);
+}
+
+.tekst_blok_4 {
+  grid-column: 8 / 13;
+  min-height: 380px;
+  margin-top: 100px;
+  background-color: var(--kaart-4);
+}
+
+.tekst_blok_5 {
+  grid-column: 2 / 6;
+  min-height: 250px;
+  margin-top: 80px;
+  margin-right: 150px;
+  margin-left: -80px;
+  background-color: var(--kaart-5);
+}
+
+.tekst_blok_3 {
+  grid-column: 6 / 12;
+  min-height: 360px;
+  margin-top: 80px;
+  margin-left: 80px;
+  margin-right: -80px;
+  background-color: var(--kaart-3);
+}
+
+/* --- Blok 0 & Blok 5: Verspreide woorden --- */
+.blok_inhoud.woorden_verspreid {
+  position: absolute;
+  inset: 0;
+  padding: 0;
+}
+
+.woord {
+  position: absolute;
+  font-family: 'Caveat', cursive;
+  font-weight: 700;
+  white-space: nowrap;
+  user-select: none;
+  text-shadow: 0 1px 0 var(--woord-schaduw);
+  transition: transform 0.25s ease, color 0.35s ease;
+}
+
+.woord:hover {
+  transform: scale(1.12) rotate(0deg) !important;
+}
+
+.woord_1 {
+  top: 12%;
+  left: 10%;
+  transform: rotate(-6deg);
+  color: var(--woord-1);
+  font-size: 30px;
+}
+
+.woord_2 {
+  top: 26%;
+  right: 12%;
+  transform: rotate(5deg);
+  color: var(--woord-2);
+  font-size: 28px;
+}
+
+.woord_3 {
+  top: 43%;
+  left: 22%;
+  transform: rotate(3deg);
+  color: var(--woord-3);
+  font-size: 36px;
+}
+
+.woord_4 {
+  bottom: 24%;
+  right: 10%;
+  transform: rotate(-4deg);
+  color: var(--woord-4);
+  font-size: 28px;
+}
+
+.woord_5 {
+  bottom: 10%;
+  left: 12%;
+  transform: rotate(-2deg);
+  color: var(--woord-5);
+  font-size: 32px;
+}
+
+/* Verspreide woorden in Blok 5: gamen, wandelen, lezen, kleuren */
+.hobby_woord_1 {
+  top: 6%;
+  left: 8%;
+  transform: rotate(-5deg);
+  color: var(--woord-1);
+  font-size: 26px;
+}
+
+.hobby_woord_2 {
+  top: 18%;
+  right: 8%;
+  transform: rotate(6deg);
+  color: var(--woord-2);
+  font-size: 25px;
+}
+
+.hobby_woord_3 {
+  bottom: 24%;
+  left: 14%;
+  transform: rotate(4deg);
+  color: var(--woord-3);
+  font-size: 28px;
+}
+
+.hobby_woord_4 {
+  bottom: 6%;
+  right: 12%;
+  transform: rotate(-4deg);
+  color: var(--woord-4);
+  font-size: 26px;
+}
+
+.hobby_inhoud {
+  height: 100%;
+  padding: 24px 28px;
+  gap: 8px;
+}
+
+.hobby_inhoud h2 {
+  font-size: 24px;
+}
+
+.hobby_woorden_veld {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  min-height: 145px;
+}
+
+/* --- Blok 2: Projectkaarten --- */
+.projecten_lijst {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 6px;
+}
+
+.project_item {
+  display: block;
+  text-decoration: none;
+  background: var(--inner-surface);
+  border: 1px solid var(--kaart-border);
+  border-radius: 12px;
+  padding: 16px 18px;
+  transition: transform 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.project_knop {
+  width: 100%;
+  text-align: left;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.project_item:hover {
+  transform: translateX(6px);
+  background: var(--inner-surface-hover);
+  border-color: var(--accent);
+  box-shadow: 0 8px 18px var(--kaart-schaduw);
+}
+
+.project_header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4px;
+}
+
+.project_header h3 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--tekst-hoofd);
+}
+
+.project_header .pijl {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--accent);
+  transition: transform 0.2s ease;
+}
+
+.project_item:hover .pijl {
+  transform: translate(3px, -3px);
+}
+
+.project_item p {
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--tekst-zacht);
+  margin-bottom: 10px;
+}
+
+.project_tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tag {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--tag-tekst);
+  background-color: var(--tag-bg);
+  border: 1px solid var(--kaart-border);
+  padding: 3px 10px;
+  border-radius: 6px;
+}
+
+/* --- Blok 4: Vaardigheden --- */
+.skills_lijst {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.taal_regel {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 5px 10px;
+  border-radius: 8px;
+  transition: background-color 0.2s ease;
+}
+
+.taal_regel:hover {
+  background-color: var(--inner-surface);
+}
+
+.taal_naam {
+  color: var(--tekst-hoofd);
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.bolletjes {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.bolletje {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  border: 1.5px solid var(--bolletje-rand);
+  background-color: transparent;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.bolletje.gevuld {
+  background-color: var(--bolletje-gevuld);
+  border-color: var(--bolletje-rand);
+}
+
+.taal_regel:hover .bolletje.gevuld {
+  transform: scale(1.18);
+  background-color: var(--accent);
+}
+
+/* --- Blok 3: Contact Knoppen --- */
+.contact_knoppen {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  margin-top: 8px;
+}
+
+.social_links {
+  display: flex;
+  gap: 12px;
+}
+
+.btn_primair,
+.btn_secundair {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  padding: 12px 20px;
+  border-radius: 10px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.btn_primair {
+  background-color: var(--accent);
+  color: var(--accent-tekst);
+  border: none;
+  box-shadow: 0 4px 12px var(--kaart-schaduw);
+}
+
+.btn_primair:hover {
+  background-color: var(--accent-hover);
+  transform: translateY(-2px);
+}
+
+.btn_secundair {
+  flex: 1;
+  background-color: var(--inner-surface);
+  color: var(--tekst-hoofd);
+  border: 1px solid var(--kaart-border);
+}
+
+.btn_secundair:hover {
+  background-color: var(--inner-surface-hover);
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+/* --- Aparte Projectenpagina --- */
+.projecten_pagina {
+  width: 100%;
+  max-width: 1000px;
+  margin: 100px auto 80px;
+  padding: 0 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.projecten_topbalk {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+}
+
+.terug_knop {
+  flex: 0 0 auto;
+}
+
+.project_intro_kaart {
+  background-color: var(--kaart-0);
+}
+
+.projecten_onder_elkaar {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.project_leeg_vak {
+  min-height: 220px;
+}
+
+.kaart_stijl_1 {
+  background-color: var(--kaart-1);
+}
+
+.kaart_stijl_2 {
+  background-color: var(--kaart-2);
+}
+
+.kaart_stijl_3 {
+  background-color: var(--kaart-3);
+}
+
+/* --- 3 Afbeeldingen netjes naast elkaar --- */
+.galerij_rij {
+  width: 100%;
+  margin-top: 14px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.galerij_rij.enkele_afbeelding {
+  grid-template-columns: 1fr;
+  max-width: 560px;
+}
+
+.galerij_rij.enkele_afbeelding .galerij_img_container {
+  height: 300px;
+}
+
+.galerij_kaart {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 0;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--kaart-border);
+  background-color: var(--inner-surface);
+  box-shadow: 0 8px 20px var(--kaart-schaduw);
+  cursor: zoom-in;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease,
+    background-color 0.25s ease;
+}
+
+.galerij_kaart:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent);
+  background-color: var(--inner-surface-hover);
+  box-shadow: 0 14px 28px var(--kaart-schaduw-hover);
+}
+
+.galerij_img_container {
+  width: 100%;
+  height: 230px;
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.galerij_img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  border-radius: 8px;
+  object-fit: contain;
+  box-shadow: 0 4px 12px var(--kaart-schaduw);
+}
+
+.galerij_label {
+  width: 100%;
+  padding: 10px 14px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+  color: var(--tekst-hoofd);
+  border-top: 1px solid var(--kaart-border);
+  background-color: var(--nav-bg);
+}
+
+/* --- Lightbox (vergroting bij klik) --- */
+.lightbox_overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background-color: rgba(15, 11, 8, 0.82);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.lightbox_inhoud {
+  position: relative;
+  max-width: 960px;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.lightbox_img {
+  max-width: 100%;
+  max-height: 80vh;
+  border-radius: 14px;
+  border: 1px solid var(--kaart-border);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+  object-fit: contain;
+}
+
+.lightbox_onderschrift {
+  margin: 0;
+  color: #f3e9dd;
+  font-size: 14px;
+  font-weight: 500;
+  text-align: center;
+}
+
+.lightbox_sluit {
+  position: absolute;
+  top: -14px;
+  right: -14px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--kaart-border);
+  background-color: var(--accent);
+  color: var(--accent-tekst);
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+}
+
+/* --- Anchor scroll offset --- */
+#wie-ben-ik,
+#projecten,
+#contact {
+  scroll-margin-top: 130px;
+}
+
+/* --- Footer --- */
+.footer {
+  margin-top: auto;
+  padding: 24px;
+  text-align: center;
+  color: var(--tekst-zacht);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* --- Responsiveness voor Tablet & Mobiel --- */
+@media (max-width: 1024px) {
+  .blokken_pagina {
+    margin-top: 20px;
+    gap: 28px;
+  }
+
+  .tekst_blok_0,
+  .tekst_blok_1,
+  .tekst_blok_2,
+  .tekst_blok_3,
+  .tekst_blok_4,
+  .tekst_blok_5 {
+    grid-column: 1 / -1;
+    margin-top: 0;
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  .tekst_blok_0,
+  .tekst_blok_5 {
+    min-height: 220px;
+  }
+}
+
+@media (max-width: 850px) {
+  .galerij_rij {
+    grid-template-columns: 1fr;
+  }
+
+  .galerij_img_container {
+    height: 260px;
+  }
+}
+
+@media (max-width: 750px) {
+  .top_page {
+    padding: 12px 16px;
+  }
+
+  .polaroid {
+    width: 115px;
+  }
+
+  .balk {
+    height: 76px;
+    padding: 0 14px 0 135px;
+  }
+
+  .balk.balk_zonder_polaroid {
+    padding-left: 14px;
+  }
+
+  .text_balk {
+    gap: 12px;
+  }
+
+  .text_balk a {
+    font-size: 14px;
+  }
+
+  .thema_knop {
+    padding: 6px 10px;
+  }
+
+  .thema_tekst {
+    display: none;
+    /* Op mobiel alleen het zonnetje/maantje tonen zodat het netjes past */
+  }
+
+  .blokken_pagina {
+    padding: 0 16px;
+  }
+
+  .projecten_pagina {
+    margin-top: 76px;
+    padding: 0 16px;
+  }
+
+  .blok_inhoud {
+    padding: 24px;
+  }
+}
+
+.project_leeg_vak {
+  scroll-margin-top: 125px;
+}
+
+.geselecteerd_project_vak {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent), 0 22px 42px var(--kaart-schaduw-hover);
+}
